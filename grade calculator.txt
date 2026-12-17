@@ -1,0 +1,56 @@
+
+import java.util.Scanner;
+
+public class GradeCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int marks;
+        String grade;
+
+        System.out.println("===== STUDENT GRADE CALCULATOR =====");
+
+        System.out.print("Enter student name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter marks (0-100): ");
+        marks = sc.nextInt();
+
+        if (marks < 0 || marks > 100) {
+            System.out.println("Invalid marks! Enter marks between 0 and 100.");
+        } else {
+
+            if (marks >= 90) {
+                grade = "A+";
+            } else if (marks >= 80) {
+                grade = "A";
+            } else if (marks >= 70) {
+                grade = "B";
+            } else if (marks >= 60) {
+                grade = "C";
+            } else if (marks >= 50) {
+                grade = "D";
+            } else if (marks >= 35) {
+                grade = "E";
+            } else {
+                grade = "F";
+            }
+
+            System.out.println("\n===== STUDENT RESULT =====");
+            System.out.println("Student Name: " + name);
+            System.out.println("Marks: " + marks);
+            System.out.println("Percentage: " + marks + "%");
+            System.out.println("Grade: " + grade);
+
+            if (marks >= 35) {
+                System.out.println("Result: PASS");
+            } else {
+                System.out.println("Result: FAIL");
+            }
+        }
+
+        sc.close();
+    }
+}
